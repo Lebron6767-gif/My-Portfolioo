@@ -1,0 +1,566 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Portfolio - About Me</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+
+            background: linear-gradient(
+                135deg,
+                #F4FBFF,
+                #DCEFF8,
+                #EAF6FC
+            );
+
+            color: #365466;
+
+            min-height: 100vh;
+        }
+
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        .navbar {
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 75px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 8%;
+
+            background: rgba(255,255,255,0.9);
+
+            backdrop-filter: blur(10px);
+
+            border-bottom: 2px solid #B6D0E2;
+
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 25px;
+
+            font-weight: bold;
+
+            color: #4A91B8;
+        }
+
+        .nav-links {
+            display: flex;
+
+            gap: 15px;
+
+            list-style: none;
+        }
+
+        .nav-links a {
+            padding: 10px 20px;
+
+            border-radius: 25px;
+
+            background: #87CEEB;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            background: #A7C7E7;
+
+            color: #365466;
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 6px 15px rgba(135,206,235,0.4);
+        }
+
+
+        /* =========================
+           ABOUT SECTION
+        ========================= */
+
+        .about {
+            padding: 140px 10% 80px;
+
+            text-align: center;
+        }
+
+        .about h1 {
+            font-size: 50px;
+
+            color: #365466;
+
+            margin-bottom: 15px;
+        }
+
+        .line {
+            width: 70px;
+
+            height: 4px;
+
+            background: #87CEEB;
+
+            border-radius: 10px;
+
+            margin: 0 auto 45px;
+        }
+
+
+        /* =========================
+           ABOUT CARD
+        ========================= */
+
+        .about-card {
+            max-width: 1000px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 40px;
+
+            padding: 45px;
+
+            background: rgba(255,255,255,0.85);
+
+            border: 2px solid #B6D0E2;
+
+            border-radius: 25px;
+
+            box-shadow:
+                0 10px 30px rgba(80,120,140,0.15);
+
+            transition: 0.4s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .about-card h2 {
+            color: #4A91B8;
+
+            margin-bottom: 15px;
+        }
+
+        .about-card p {
+            color: #607985;
+
+            margin-bottom: 15px;
+
+            line-height: 1.8;
+        }
+
+
+        /* =========================
+           INFORMATION BOX
+        ========================= */
+
+        .info-box {
+            padding: 25px;
+
+            background: #B6D0E2;
+
+            border: 2px solid #A7C7E7;
+
+            border-radius: 20px;
+        }
+
+        .info-box p {
+            color: #365466;
+
+            margin-bottom: 12px;
+        }
+
+
+        /* =========================
+           MULTIMEDIA SECTION
+        ========================= */
+
+        .media-section {
+            max-width: 1100px;
+
+            margin: 70px auto 0;
+        }
+
+        .media-section h2 {
+            font-size: 35px;
+
+            color: #365466;
+
+            margin-bottom: 10px;
+        }
+
+        .media-description {
+            color: #607985;
+
+            margin-bottom: 35px;
+        }
+
+
+        /* MEDIA GRID */
+
+        .media-container {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+
+        /* MEDIA CARD */
+
+        .media-card {
+            padding: 25px;
+
+            background: rgba(255,255,255,0.85);
+
+            border: 2px solid #B6D0E2;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 8px 25px rgba(80,120,140,0.12);
+
+            transition: 0.3s;
+        }
+
+        .media-card:hover {
+            transform: translateY(-7px);
+
+            border-color: #87CEEB;
+        }
+
+        .media-card h3 {
+            color: #4A91B8;
+
+            margin-bottom: 18px;
+        }
+
+
+        /* IMAGES */
+
+        .media-card img {
+            width: 100%;
+
+            height: 220px;
+
+            object-fit: cover;
+
+            border-radius: 15px;
+
+            border: 3px solid #A7C7E7;
+        }
+
+
+        /* AUDIO */
+
+        audio {
+            width: 100%;
+
+            margin-top: 30px;
+        }
+
+
+        /* VIDEO */
+
+        .video-card video {
+            width: 100%;
+
+            height: 220px;
+
+            object-fit: cover;
+
+            border-radius: 15px;
+
+            border: 3px solid #A7C7E7;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            text-align: center;
+
+            padding: 25px;
+
+            margin-top: 80px;
+
+            background: #365466;
+
+            color: white;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 850px) {
+
+            .about-card {
+                grid-template-columns: 1fr;
+            }
+
+            .media-container {
+                grid-template-columns: 1fr;
+            }
+
+            .about {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .nav-links {
+                gap: 8px;
+            }
+
+            .nav-links a {
+                padding: 8px 12px;
+
+                font-size: 13px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVIGATION
+    ========================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            MyPortfolio
+        </div>
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="about.html">
+                    About Me
+                </a>
+            </li>
+
+            <li>
+                <a href="contact.html">
+                    Contact Me
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- =========================
+         ABOUT ME
+    ========================= -->
+
+    <section class="about">
+
+        <h1>
+            About Me
+        </h1>
+
+        <div class="line"></div>
+
+
+        <div class="about-card">
+
+            <div>
+
+                <h2>
+                    Learn More About Me! :))
+                </h2>
+
+                <p>
+                    Hi! I'm <strong>Angelo Lebron M. Espino</strong>.
+                    I'm a student who exploring new places and learning about plenty of new things!
+                </p>
+
+                <p>
+                    I created this portfolio so you can learn more about what I love like
+                    my interests and hobbies.
+                    
+                </p>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <p>
+                    <strong>I'm</strong>
+                    Angelo Lebron M. Espino
+                </p>
+
+                <p>
+                    <strong>I'm</strong>
+                    15 years old
+                </p>
+
+                <p>
+                    <strong>My Location</strong>
+                   is the Philippines
+                </p>
+
+                <h2>My Hobbies </h2>
+                <ul>
+				<li> Exploring new places </li>
+				<li> PLaying Ml </li>
+				<li> Eating </li>
+				</ul>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             MULTIMEDIA
+        ========================= -->
+
+        <div class="media-section">
+
+            <h2>
+                Here are my favorite multimedia 
+            </h2>
+
+            <p class="media-description">
+                Here are my favorite multimedia like my favorite image, audio, and video
+            </p>
+
+
+            <div class="media-container">
+
+
+                <!-- IMAGE -->
+
+                <div class="media-card">
+
+                    <h3>
+                        My Favorite Photo
+                    </h3>
+
+                    <img
+                        src="Achievements.jpg"
+                        alt="My Achievements"
+                    >
+
+                </div>
+
+
+                <!-- AUDIO -->
+
+                <div class="media-card">
+
+                    <h3>
+                        My Favorite Music
+                    </h3>
+
+                    <p>
+                        Listen to my favorite song!
+                    </p>
+
+                    <audio controls>
+
+                        <source src="Buwan.mp3" type="audio/mpeg">
+
+                        My favorite song doesn't support your browser
+
+                    </audio>
+
+                </div>
+
+
+                <!-- VIDEO -->
+
+                <div class="media-card video-card">
+
+                    <h3>
+                        My Favorite Video
+                    </h3>
+
+                    <video controls>
+
+                        <source
+                            src="FunnyVideo.mp4" type="video/mp4">
+                        
+
+                        My Favorite Video is applicable in your browser
+
+                    </video>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer>
+
+        <p>
+            © 2026 Angelo Lebron M. Espino | My Portfolio
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>
